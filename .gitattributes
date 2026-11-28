@@ -1,0 +1,11 @@
+# Store text with LF in the repository; Windows tools get CRLF on checkout.
+* text=auto
+*.cs       text eol=crlf
+*.ps1      text eol=crlf
+*.manifest text eol=crlf
+*.config   text eol=crlf
+*.md       text eol=crlf
+
+*.ico binary
+*.png binary
+*.zip binary

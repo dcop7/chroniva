@@ -1,0 +1,16 @@
+# Build output (build.ps1)
+out/
+obj/
+
+# What Chroniva writes next to itself while it runs: your own settings, timer and statistics
+*.ini
+*.log
+*.tmp
+
+# Editors and Windows
+.vs/
+.vscode/
+*.suo
+*.user
+Thumbs.db
+desktop.ini
