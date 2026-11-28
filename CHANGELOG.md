@@ -5,6 +5,11 @@ The version itself lives in `src/Chroniva/AssemblyInfo.cs`.
 
 ## [Unreleased]
 
+### Added
+- Settings › General › About: who makes Chroniva (dcop7), with buttons for the GitHub page and the releases. The exe's file properties list the author and the MIT license too.
+- README: screenshots, and where the name comes from.
+- `Chroniva.exe --screenshots <folder>` draws the README images from demo data, without anything from the PC it runs on.
+
 ## [1.0.0] - 2026-11-28
 
 The first tracked version.

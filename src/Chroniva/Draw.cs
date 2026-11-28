@@ -15,7 +15,8 @@ namespace Chroniva
             Check = '', Next = '', Settings = '', Stopwatch = '', Bell = '',
             Palette = '', Keyboard = '', Info = '', Taskbar = '', Close = '',
             Power = '', Chart = '', Folder = '', Clock = '', Cycle = '',
-            Coffee = '', Panel = '', Font = '', Display = '';
+            Coffee = '', Panel = '', Font = '', Display = '',
+            Link = '', Download = '';
     }
 
     public static class Fonts
@@ -327,8 +328,12 @@ namespace Chroniva
         /// One shade of the Windows accent: 0 lightest … 3 the accent itself … 6 darkest. Windows uses the light
         /// shades on dark backgrounds and the dark shades on light ones.
         /// </summary>
+        /// <summary>False for the README screenshots: they show the fallback colours, not this PC's accent.</summary>
+        public static bool UseSystemAccent = true;
+
         public static Color AccentShade(int index, Color fallback)
         {
+            if (!UseSystemAccent) return fallback;
             try
             {
                 using (var k = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Explorer\Accent"))

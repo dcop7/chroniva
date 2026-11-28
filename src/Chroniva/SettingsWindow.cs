@@ -44,10 +44,43 @@ namespace Chroniva
             _previewTick.Start();
         }
 
+        private float _scaleOverride;   // README screenshots: draw at this scale, off screen
+
+        /// <summary>The sidebar and one page as an image, drawn off screen (README screenshots).</summary>
+        internal Bitmap RenderForScreenshot(int page, float scale, int widthLogical, int heightLogical, bool bottom)
+        {
+            _scaleOverride = scale;
+            _pageIndex = page;
+            int w = (int)Math.Round(widthLogical * scale), h = (int)Math.Round(heightLogical * scale);
+            _nav.Dock = DockStyle.None;   // never laid out on screen: placed by hand
+            _page.Dock = DockStyle.None;
+            BuildNav();
+            _nav.Bounds = new Rectangle(0, 0, _nav.Width, h);
+            _page.Bounds = new Rectangle(_nav.Width, 0, w - _nav.Width, h);
+            BuildPage();
+            if (bottom) _page.ScrollY = Math.Max(0, _page.ContentHeight - h);
+            var bmp = new Bitmap(w, h, PixelFormat.Format32bppArgb);
+            using (var g = Graphics.FromImage(bmp))
+            {
+                using (var nav = new Bitmap(_nav.Width, h))
+                {
+                    using (var ng = Graphics.FromImage(nav)) _nav.RenderTo(ng);
+                    g.DrawImageUnscaled(nav, 0, 0);
+                }
+                using (var pg = new Bitmap(_page.Width, h))
+                {
+                    using (var gg = Graphics.FromImage(pg)) _page.RenderTo(gg);
+                    g.DrawImageUnscaled(pg, _nav.Width, 0);
+                }
+            }
+            return bmp;
+        }
+
         private float UiScale
         {
             get
             {
+                if (_scaleOverride > 0) return _scaleOverride;
                 uint dpi = IsHandleCreated ? Native.GetDpiForWindow(Handle) : 0;
                 return (dpi > 0 ? dpi : (uint)DeviceDpi) / 96f;
             }
@@ -394,12 +427,16 @@ namespace Chroniva
             L.Header("Troubleshooting");
             L.Row(Glyph.Taskbar, "Taskbar connection", () => _app.Diagnostics,
                 new ButtonWidget { Text = () => "Re-attach", OnClick = () => _app.Reattach() });
-            L.Row(Glyph.Folder, "Data and settings", () => "Everything is in one file: " + Storage.IniPath + ". Nothing is stored in the registry.",
+            L.Row(Glyph.Folder, "Data and settings", () => "Everything is in one file: " + Storage.DisplayIniPath + ". Nothing is stored in the registry.",
                 new ButtonWidget { Text = () => "Show file", OnClick = () => System.Diagnostics.Process.Start("explorer.exe", "/select,\"" + Storage.IniPath + "\"") });
 
             L.Header("About");
-            L.Row(Glyph.Info, App.Name + " " + App.Version, () => "A focus timer that lives in your taskbar. Named after Chronos, the personification of time.",
-                new ButtonWidget { Text = () => "Exit " + App.Name, TextColor = p => p.Danger, OnClick = () => _app.Exit() });
+            L.Row(Glyph.Info, App.Name + " " + App.Version, () => "A focus timer that lives in your taskbar, by " + App.Author + ". Named after Chronos, the Greek personification of time. Free and open source (MIT).",
+                new ButtonWidget { Text = () => "GitHub", Glyph = () => Glyph.Link, OnClick = () => App.OpenUrl(App.RepoUrl) });
+            L.Row(Glyph.Download, "Updates", () => "New versions are published on GitHub. Download the new Chroniva.exe and replace this one; your settings stay.",
+                new ButtonWidget { Text = () => "Releases", Glyph = () => Glyph.Link, OnClick = () => App.OpenUrl(App.RepoUrl + "/releases") });
+            L.Row(Glyph.Power, "Exit " + App.Name, () => "Closes the timer and removes the pill until you start it again.",
+                new ButtonWidget { Text = () => "Exit", TextColor = p => p.Danger, OnClick = () => _app.Exit() });
         }
 
         private bool Ask(string question)

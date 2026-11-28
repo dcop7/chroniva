@@ -22,6 +22,15 @@ namespace Chroniva
         public const string Name = "Chroniva";
         public static readonly Color Brand = Color.FromArgb(91, 80, 230);
         public static string Exe { get { return Assembly.GetEntryAssembly().Location; } }
+        public const string Author = "dcop7";
+        public const string RepoUrl = "https://github.com/dcop7/chroniva";
+
+        /// <summary>Opens a web page in the default browser.</summary>
+        public static void OpenUrl(string url)
+        {
+            try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(url) { UseShellExecute = true }); }
+            catch (Exception ex) { Log(ex); }
+        }
 
         /// <summary>The version in AssemblyInfo.cs, e.g. "1.0.0" (shown in Settings › General).</summary>
         public static string Version
@@ -61,6 +70,7 @@ namespace Chroniva
         private static void Main(string[] args)
         {
             if (args.Length == 2 && args[0] == "--write-icon") { Gfx.WriteIco(args[1], Brand); return; }
+            if (args.Length == 2 && args[0] == "--screenshots") { Screenshots.Run(args[1]); return; }   // the README's images
 
             string cmd = null;
             bool background = false;
@@ -96,6 +106,30 @@ namespace Chroniva
                 MessageBox.Show(ex.ToString(), Name + " couldn't start");
             }
             finally { single.Dispose(); }
+        }
+
+        /// <summary>
+        /// For the README screenshots: settings, timer and palettes, but no pill, taskbar hooks, hotkeys or windows on screen.
+        /// </summary>
+        internal static App ForScreenshots(Settings s)
+        {
+            var a = new App { Settings = s };
+            a.Stats = new Stats();
+            a._lengths = a.Lengths();
+            a.Engine = new Engine(s, a.Stats);
+            a.Engine.Changed += x => a.Snap = x;
+            a.Snap = a.Engine.Snapshot();
+            a._appPalette = Palette.Build(true, s);
+            a._barPalette = a._appPalette;
+            return a;
+        }
+
+        /// <summary>The pill's look for a given timer state (README screenshots).</summary>
+        internal PillModel PillModelFor(Snapshot s, bool glow)
+        {
+            var m = BuildModel(s, BarPalette, false);
+            if (glow) m.PulseUntilUtc = DateTime.MaxValue;
+            return m;
         }
 
         private void Start(SingleInstance single, bool background, string cmd)
@@ -703,6 +737,7 @@ namespace Chroniva
         {
             get
             {
+                if (_locator == null || _pill == null) return "Not attached";
                 var p = _locator.Current;
                 IntPtr h = _pill.Handle;
                 bool attached = h != IntPtr.Zero && p != null && Native.GetParent(h) == p.Tray;

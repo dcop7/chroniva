@@ -563,6 +563,21 @@ namespace Chroniva
             c.Invalidate();
         }
 
+        /// <summary>The panel as an image, drawn off screen at <paramref name="scale"/> (README screenshots).</summary>
+        internal Bitmap RenderForScreenshot(float scale)
+        {
+            _c.S = scale;
+            _glass = false;
+            _c.Glass = false;
+            _maxHeight = int.MaxValue;
+            _typed = "";
+            BuildFitted();
+            _c.Size = ClientSize;
+            var bmp = new Bitmap(ClientSize.Width, ClientSize.Height, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+            using (var g = Graphics.FromImage(bmp)) _c.RenderTo(g);
+            return bmp;
+        }
+
         private string Hint()
         {
             if (!Settable) return "Scroll the ring to add or take a minute · Space pauses";

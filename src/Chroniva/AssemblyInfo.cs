@@ -17,4 +17,6 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyTitle("Chroniva")]
 [assembly: AssemblyProduct("Chroniva")]
 [assembly: AssemblyDescription("A focus timer that lives in the Windows 11 taskbar")]
+[assembly: AssemblyCompany("dcop7")]
+[assembly: AssemblyCopyright("Copyright (c) 2026 dcop7. MIT License. https://github.com/dcop7/chroniva")]
 [assembly: ComVisible(false)]

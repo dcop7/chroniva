@@ -172,6 +172,9 @@ namespace Chroniva
             PaintContent(e.Graphics, e.ClipRectangle);
         }
 
+        /// <summary>Paints everything onto <paramref name="g"/>, without the canvas being on screen (README screenshots).</summary>
+        public void RenderTo(Graphics g) { PaintContent(g, new Rectangle(0, 0, Width, Height)); }
+
         private void PaintGlass(PaintEventArgs e)
         {
             int w = Math.Max(1, Width), h = Math.Max(1, Height);

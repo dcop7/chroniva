@@ -1,7 +1,18 @@
 # Chroniva
 
 A focus timer that lives inside the Windows 11 taskbar. The countdown is a small pill in the taskbar itself:
-no floating window, no tray icon, and it doesn't depend on taskbar labels. The name comes from Chronos/Chrono.
+no floating window, no tray icon, and it doesn't depend on taskbar labels.
+
+<p align="center">
+  <img src="docs/images/hero.png" width="560" alt="The Chroniva panel open above its pill in the taskbar, with a timer running: 17:42 left">
+</p>
+
+## The name
+
+**Chroniva** comes from *Chronos* (Χρόνος), the Greek word for time and the name of its personification in Greek
+myth: time as something that flows steadily, the time you measure on a clock. The same root gives us *chronometer*,
+*chronology* and *chronic*. The *-iva* ending makes it soft and easy to say, and keeps it short enough to sit in a
+taskbar. A timer named after time itself.
 
 ## Download
 
@@ -11,6 +22,29 @@ that comes with Windows.
 
 The exe isn't code-signed, so the first time Windows SmartScreen may say *"Windows protected your PC"*: click
 **More info → Run anyway**. All versions are on the [Releases](https://github.com/dcop7/chroniva/releases) page.
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/images/picker.png" width="640" alt="Two panels: the ring dragged to 1:30:00, and the ring as a clock face pointing at 14:05">
+  <br><em>The ring is the time picker: drag it like a kitchen timer (left), or point at the end time on a clock face (right).</em>
+</p>
+
+<p align="center">
+  <img src="docs/images/pill-states.png" width="400" alt="The pill in the taskbar: running at 17:42, a paused break at 02:05, and Done">
+  &nbsp;&nbsp;
+  <img src="docs/images/popup.png" width="340" alt="The quick pop-up above the pill: minus and plus buttons, Pause, Reset and Panel">
+  <br><em>The pill while running, paused and when time is up, and the quick pop-up on its round button.</em>
+</p>
+
+<p align="center">
+  <img src="docs/images/settings-appearance.png" width="720" alt="Settings, Appearance page: live preview of the pill, theme, glass or solid background, colours">
+  <br><em>Settings, with a live preview. Every part of the pill can be changed: style, colours, font, animations.</em>
+</p>
+
+<p align="center">
+  <img src="docs/images/settings-about.png" width="720" alt="Settings, General page: About Chroniva, by dcop7, with links to GitHub and to the releases">
+</p>
 
 ## Using it
 
@@ -46,7 +80,7 @@ Space or Enter starts or pauses, and R resets.
 | Appearance | Live, animated preview; theme for the panel and settings; panel and pop-up background, Solid or Glass (Windows 11 Acrylic); focus, break and "Done" colours; font for the time (Modern, Classic, DIN, Narrow, Mono, Serif, Hand, all included with Windows) and weight; corners (Round, Soft, Square); ring and bar thickness; digit animation (Roll down or up like a number wheel, Fade, split-flap Flip, Pop, or none) and speed; blinking colon; the time's-up effect (Pulse, Blink, Shake, Still) |
 | Notifications | Notification on/off; keep it on screen until dismissed; sound (Off, Soft, Chime, Alarm), which plays with or without a notification; try it |
 | Shortcuts | Global shortcuts for start/pause (default Ctrl+Alt+P), open panel, reset and skip. Click a box and press keys. |
-| General | Start with Windows; statistics; taskbar connection status with Re-attach; where Chroniva.ini is; version; exit |
+| General | Start with Windows; statistics; taskbar connection status with Re-attach; where Chroniva.ini is; version, links to GitHub and the releases; exit |
 
 **Command line.** `Chroniva.exe --cmd <command>` controls a running Chroniva, from a shortcut or a script. Commands:
 - `start/25`
@@ -74,6 +108,17 @@ There's nothing to install. `build.ps1` uses the C# compiler that ships with Win
 
 The output folder holds only `Chroniva.exe` (plus the `Chroniva.ini` it writes when you run it). `out\` and
 `obj\` are build output and aren't kept in Git.
+
+**Screenshots.** The images in `docs\images` are drawn by Chroniva itself, not captured from a screen:
+
+```powershell
+out\Chroniva\Chroniva.exe --screenshots docs\images
+```
+
+It draws the panel, pill, pop-up and Settings off screen from demo data in a temporary folder, on a plain backdrop
+with an empty taskbar, in the standard Windows blue. Nothing from the PC that runs it appears in them (desktop, other
+taskbar icons, tray, accent colour, settings or paths), and your own `Chroniva.ini` isn't touched. Redraw them when
+the look changes.
 
 ## Versions
 
@@ -120,6 +165,7 @@ Chroniva. Deleting the folder is enough for everything else.
 ```
 build.ps1           build with the built-in csc (C# 5)
 CHANGELOG.md        what changed in each version
+docs\images\        the README screenshots
 src\Chroniva\       the app
   App.cs              entry point, commands, notifications, sound
   Timer.cs            timer, Pomodoro cycle, stopwatch, statistics
@@ -131,6 +177,7 @@ src\Chroniva\       the app
   SettingsWindow.cs   settings
   Ui.cs               small custom-drawn UI toolkit (switches, segmented choices, steppers...)
   Settings.cs, Storage.cs, Services.cs, Draw.cs, Native.cs
+  Screenshots.cs      draws the README images (--screenshots)
   AssemblyInfo.cs     the version
   app.manifest        per-monitor DPI awareness, Windows 10/11
 ```

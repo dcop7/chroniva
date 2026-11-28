@@ -34,6 +34,17 @@ namespace Chroniva
             }
         }
 
+        /// <summary>Keeps everything in <paramref name="dir"/> instead (used for README screenshots, so the real data is never touched).</summary>
+        public static void UseDirectory(string dir)
+        {
+            Directory.CreateDirectory(dir);
+            _dir = dir;
+        }
+
+        /// <summary>The path shown in Settings; README screenshots show a made-up one instead of the temporary folder.</summary>
+        public static string DisplayIniPath { get { return _displayPath ?? IniPath; } set { _displayPath = value; } }
+        private static string _displayPath;
+
         /// <summary>True when the data lives next to the exe (portable), not in %LOCALAPPDATA%.</summary>
         public static bool Portable { get { return string.Equals(Dir, Path.GetDirectoryName(App.Exe), StringComparison.OrdinalIgnoreCase); } }
 

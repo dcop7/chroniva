@@ -239,6 +239,18 @@ namespace Chroniva
             c.Invalidate();
         }
 
+        /// <summary>The pop-up as an image, drawn off screen at <paramref name="scale"/> (README screenshots).</summary>
+        internal Bitmap RenderForScreenshot(float scale)
+        {
+            _c.S = scale;
+            _c.Glass = false;
+            Build();
+            _c.Size = ClientSize;
+            var bmp = new Bitmap(ClientSize.Width, ClientSize.Height, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+            using (var g = Graphics.FromImage(bmp)) _c.RenderTo(g);
+            return bmp;
+        }
+
         /// <summary>One "−5" / "+5" chip: plus chips are tinted with the accent colour.</summary>
         private sealed class StepChip : Widget
         {
