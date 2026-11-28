@@ -3,9 +3,14 @@
 A focus timer that lives inside the Windows 11 taskbar. The countdown is a small pill in the taskbar itself:
 no floating window, no tray icon, and it doesn't depend on taskbar labels. The name comes from Chronos/Chrono.
 
-```
-out\Chroniva\Chroniva.exe
-```
+## Download
+
+**[Download Chroniva.exe](https://github.com/dcop7/chroniva/releases/latest/download/Chroniva.exe)** (latest release) and run it.
+It's a single file with nothing to install; put it in any folder. It needs Windows 11, and uses the .NET Framework 4.8
+that comes with Windows.
+
+The exe isn't code-signed, so the first time Windows SmartScreen may say *"Windows protected your PC"*: click
+**More info → Run anyway**. All versions are on the [Releases](https://github.com/dcop7/chroniva/releases) page.
 
 ## Using it
 
@@ -80,7 +85,7 @@ To release a version:
 2. In `CHANGELOG.md`, move the notes under *Unreleased* to a new `## [1.1.0] - YYYY-MM-DD` heading.
 3. `.\build.ps1 -Package`, and try the exe.
 4. Commit, then tag it: `git tag -a v1.1.0 -m "Chroniva 1.1.0"`.
-5. On GitHub: push with `git push --follow-tags`, then create a release from the tag and attach the zip.
+5. On GitHub: push with `git push --follow-tags`, then create a release from the tag and attach `out\Chroniva\Chroniva.exe` (the README's Download link always points at the newest release's `Chroniva.exe`, so keep that name).
 
 ## How it works
 
